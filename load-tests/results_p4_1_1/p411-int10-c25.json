@@ -1,0 +1,56 @@
+{
+  "label": "p411-int10-c25",
+  "mode": "interactive",
+  "concurrency": 25,
+  "connectedWs": 25,
+  "avgConnectMs": 30,
+  "p95ConnectMs": 42,
+  "totalSubmitted": 25,
+  "accepted": 25,
+  "rejected429": 0,
+  "rejectedQueueFull": 0,
+  "succeeded": 25,
+  "failed": 0,
+  "timeouts": 0,
+  "disconnects": 0,
+  "authoritativeTimingsCount": 25,
+  "wallTimeMs": 8252,
+  "throughputJobsPerSec": 3.03,
+  "queueWaitMs": {
+    "avg": 1449,
+    "p50": 1439,
+    "p95": 3701,
+    "p99": 3728,
+    "max": 3728
+  },
+  "setupMs": {
+    "avg": 389,
+    "p50": 382,
+    "p95": 503,
+    "p99": 565,
+    "max": 565
+  },
+  "execTimeMs": {
+    "avg": 1799,
+    "p50": 950,
+    "p95": 5874,
+    "p99": 5894,
+    "max": 5894
+  },
+  "endToEndMs": {
+    "avg": 3637,
+    "p50": 3557,
+    "p95": 7314,
+    "p99": 8159,
+    "max": 8159
+  },
+  "cpuAvgPct": 59,
+  "cpuPeakPct": 91,
+  "ramPeakMB": 13566,
+  "minFreeRamMB": 2542,
+  "maxActiveContainers": 4,
+  "orphansAfter": 0,
+  "safetyAborted": false,
+  "safetyReason": null,
+  "sampleErrors": []
+}

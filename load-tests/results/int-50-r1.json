@@ -1,0 +1,32 @@
+{
+  "label": "int-50-r1",
+  "mode": "interactive",
+  "concurrency": 50,
+  "totalSubmitted": 50,
+  "succeeded": 30,
+  "failed": 20,
+  "successPct": 60,
+  "rateLimited429": 20,
+  "timeouts": 0,
+  "disconnects": 0,
+  "avgExecMs": 1554,
+  "medianExecMs": 688,
+  "p95ExecMs": 5028,
+  "p99ExecMs": 5098,
+  "avgQueueWaitMs": 2079,
+  "maxQueueWaitMs": 7580,
+  "cpuAvgPct": 50,
+  "cpuPeakPct": 71,
+  "ramAvgMB": 13414,
+  "ramPeakMB": 13484,
+  "minFreeRamMB": 2624,
+  "maxActiveContainers": 6,
+  "orphansAfter": 0,
+  "safetyAborted": false,
+  "safetyReason": null,
+  "sampleErrors": [
+    "python-loop:429:Rate limit exceeded (30 executions per 60s). Retry in 60s.",
+    "c-compile-run:429:Rate limit exceeded (30 executions per 60s). Retry in 60s.",
+    "cpp-compile-run:429:Rate limit exceeded (30 executions per 60s). Retry in 60s."
+  ]
+}

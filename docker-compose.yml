@@ -1,0 +1,102 @@
+services:
+  redis:
+    image: redis:7.2.4
+    container_name: rce-redis
+    command: ["sh", "-c", "exec redis-server --requirepass \"$REDIS_PASSWORD\""]
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
+    volumes:
+      - redis_data:/data
+    networks:
+      - rce-internal
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  executor-service:
+    build:
+      context: ./executor-service
+      dockerfile: Dockerfile
+    container_name: rce-executor-service
+    expose:
+      - "6000"
+    environment:
+      - EXECUTOR_HOST=0.0.0.0
+      - EXECUTOR_PORT=6000
+      - EXECUTOR_AUTH_TOKEN=${EXECUTOR_AUTH_TOKEN:?EXECUTOR_AUTH_TOKEN must be set}
+      - SANDBOX_IMAGE=judge0/judge0:1.13.1-extra
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - rce-internal
+    restart: unless-stopped
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: rce-server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:5173}
+      - EXECUTOR_WS_URL=ws://executor-service:6000/internal/terminal
+      - EXECUTOR_AUTH_TOKEN=${EXECUTOR_AUTH_TOKEN:?EXECUTOR_AUTH_TOKEN must be set}
+      - SESSION_SECRET=${SESSION_SECRET:?SESSION_SECRET must be set}
+    networks:
+      - rce-public
+      - rce-internal
+    depends_on:
+      redis:
+        condition: service_healthy
+      executor-service:
+        condition: service_started
+
+  workers:
+    build:
+      context: ./workers
+      dockerfile: Dockerfile
+    container_name: rce-workers
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
+      - EXECUTOR_HTTP_URL=http://executor-service:6000
+      - EXECUTOR_AUTH_TOKEN=${EXECUTOR_AUTH_TOKEN:?EXECUTOR_AUTH_TOKEN must be set}
+    networks:
+      - rce-internal
+    depends_on:
+      redis:
+        condition: service_healthy
+      executor-service:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rce-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    networks:
+      - rce-public
+    depends_on:
+      - server
+
+networks:
+  rce-public:
+    driver: bridge
+  rce-internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  redis_data:

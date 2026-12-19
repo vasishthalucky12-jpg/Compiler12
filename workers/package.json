@@ -1,0 +1,13 @@
+{
+  "name": "rce-workers",
+  "version": "1.0.0",
+  "description": "Sandboxed worker for Remote Code Execution Engine",
+  "main": "src/worker.js",
+  "scripts": {
+    "start": "node src/worker.js"
+  },
+  "dependencies": {
+    "bullmq": "^5.34.3",
+    "ioredis": "^5.4.2"
+  }
+}

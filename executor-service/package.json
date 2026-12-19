@@ -1,0 +1,14 @@
+{
+  "name": "rce-executor-service",
+  "version": "1.0.0",
+  "description": "Isolated Docker Execution Service for RCE Engine",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "uuid": "^11.0.5",
+    "ws": "^8.23.3"
+  }
+}

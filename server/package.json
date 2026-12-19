@@ -1,0 +1,19 @@
+{
+  "name": "rce-server",
+  "version": "1.0.0",
+  "description": "API server for Remote Code Execution Engine",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "bullmq": "^5.34.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.2",
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^4.1.0",
+    "uuid": "^11.0.5",
+    "ws": "^8.23.3"
+  }
+}

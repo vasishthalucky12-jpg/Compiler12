@@ -1,0 +1,56 @@
+{
+  "label": "p411-bat2-c25",
+  "mode": "batch",
+  "concurrency": 25,
+  "connectedWs": null,
+  "avgConnectMs": null,
+  "p95ConnectMs": null,
+  "totalSubmitted": 25,
+  "accepted": 25,
+  "rejected429": 0,
+  "rejectedQueueFull": 0,
+  "succeeded": 25,
+  "failed": 0,
+  "timeouts": 0,
+  "disconnects": 0,
+  "authoritativeTimingsCount": 25,
+  "wallTimeMs": 15048,
+  "throughputJobsPerSec": 1.66,
+  "queueWaitMs": {
+    "avg": 5468,
+    "p50": 5405,
+    "p95": 11224,
+    "p99": 11672,
+    "max": 11672
+  },
+  "setupMs": {
+    "avg": 153,
+    "p50": 147,
+    "p95": 195,
+    "p99": 205,
+    "max": 205
+  },
+  "execTimeMs": {
+    "avg": 912,
+    "p50": 293,
+    "p95": 3098,
+    "p99": 3417,
+    "max": 3417
+  },
+  "endToEndMs": {
+    "avg": 6533,
+    "p50": 6250,
+    "p95": 11762,
+    "p99": 14785,
+    "max": 14785
+  },
+  "cpuAvgPct": 56,
+  "cpuPeakPct": 70,
+  "ramPeakMB": 13465,
+  "minFreeRamMB": 2643,
+  "maxActiveContainers": 2,
+  "orphansAfter": 0,
+  "safetyAborted": false,
+  "safetyReason": null,
+  "sampleErrors": []
+}
