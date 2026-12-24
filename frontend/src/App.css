@@ -295,6 +295,121 @@ body {
   color: #6a6a6a;
 }
 
+.codesense-panel {
+  flex: 0.95;
+  min-height: 160px;
+  max-height: 48%;
+  border-top: 1px solid #333333;
+  border-bottom: none;
+  background: #1a1d23;
+}
+
+.codesense-body {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cs-card {
+  background: #22262e;
+  border: 1px solid #343b46;
+  border-left: 3px solid #f48771;
+  border-radius: 5px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.cs-card.cs-warning {
+  border-left-color: #cca700;
+}
+
+.cs-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cs-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #4b2320;
+  color: #f48771;
+  text-transform: uppercase;
+}
+
+.cs-warning .cs-badge {
+  background: #3d3210;
+  color: #e5c07b;
+}
+
+.cs-title {
+  font-weight: 600;
+  color: #ffffff;
+  flex: 1;
+}
+
+.cs-loc {
+  font-size: 11px;
+  color: #9cdcfe;
+}
+
+.cs-row {
+  margin: 4px 0;
+  color: #d4d4d4;
+}
+
+.cs-label {
+  font-weight: 600;
+  color: #9cdcfe;
+}
+
+.cs-code {
+  margin: 6px 0;
+  padding: 8px 10px;
+  background: #16181d;
+  border: 1px solid #2e3440;
+  border-radius: 4px;
+  color: #a6e22e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.cs-learn {
+  margin-top: 6px;
+  padding: 6px 9px;
+  background: #1d2633;
+  border-radius: 4px;
+  color: #c8d9eb;
+  font-size: 12px;
+}
+
+.cs-details summary {
+  cursor: pointer;
+  color: #858585;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.cs-details pre {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  background: #141619;
+  border-radius: 3px;
+  color: #9aa0a6;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .statusbar {
   display: flex;
   justify-content: space-between;
@@ -322,4 +437,19 @@ body {
     border-right: none;
     border-bottom: 1px solid #333333;
   }
+}
+
+.unified-diagnostics {
+  margin-top: 14px;
+  border-top: 1px solid #333333;
+  padding-top: 10px;
+}
+
+.unified-diag-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #f48771;
+  margin-bottom: 6px;
 }

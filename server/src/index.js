@@ -7,6 +7,7 @@ const IORedis = require('ioredis');
 const { v4: uuidv4, validate: isUuid } = require('uuid');
 const { attachTerminalHandler } = require('./interactive');
 const { createAuthMiddleware } = require('./auth');
+const { explainErrors } = require('./codesense');
 const {
   initRateLimiter,
   getClientKey,
@@ -228,11 +229,22 @@ app.get('/api/status/:jobId', auth.authenticateRequest, async (req, res) => {
     if (state === 'completed') {
       const freshJob = job.returnvalue == null ? await executionQueue.getJob(jobId) : job;
       const ret = freshJob ? freshJob.returnvalue : job.returnvalue;
+      const codeSense = ret
+        ? explainErrors({
+            language: job.data && job.data.language,
+            code: job.data && job.data.code,
+            stderr: ret.stderr || '',
+            stdout: ret.stdout || '',
+            exitCode: typeof ret.exitCode === 'number' ? ret.exitCode : 0,
+            mode: req.query.explainMode || 'beginner',
+          })
+        : null;
       return res.json({
         jobId,
         status: 'completed',
         result: ret,
         timings: ret && ret.timings ? ret.timings : null,
+        codeSense,
       });
     }
     if (state === 'failed') {
@@ -251,6 +263,22 @@ app.get('/api/status/:jobId', auth.authenticateRequest, async (req, res) => {
     console.error('Failed to get job status:', err.message);
     return res.status(500).json({ error: 'Failed to fetch job status.' });
   }
+});
+
+app.post('/api/explain', auth.authenticateRequest, (req, res) => {
+  const { language, code = '', stderr = '', stdout = '', exitCode = 0, mode = 'beginner' } = req.body || {};
+  if (!language || !SUPPORTED_LANGUAGES.some((l) => l.id === language)) {
+    return res.status(400).json({ error: 'Unsupported or missing "language".' });
+  }
+  const explanation = explainErrors({
+    language,
+    code: typeof code === 'string' ? code : '',
+    stderr: typeof stderr === 'string' ? stderr : '',
+    stdout: typeof stdout === 'string' ? stdout : '',
+    exitCode: typeof exitCode === 'number' ? exitCode : 0,
+    mode,
+  });
+  return res.json(explanation);
 });
 
 const httpServer = http.createServer(app);
