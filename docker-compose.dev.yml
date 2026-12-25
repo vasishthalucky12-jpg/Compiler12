@@ -1,8 +1,0 @@
-# Local Windows host development override: exposes authenticated Redis on loopback only.
-services:
-  redis:
-    ports:
-      - "127.0.0.1:6379:6379"
-    networks:
-      - rce-internal
-      - rce-public

@@ -17,7 +17,7 @@ services:
 
   executor-service:
     build:
-      context: ./executor-service
+      context: ./backend/executor
       dockerfile: Dockerfile
     container_name: rce-executor-service
     expose:
@@ -35,7 +35,7 @@ services:
 
   server:
     build:
-      context: ./server
+      context: ./backend/api
       dockerfile: Dockerfile
     container_name: rce-server
     ports:
@@ -60,7 +60,7 @@ services:
 
   workers:
     build:
-      context: ./workers
+      context: ./backend/worker
       dockerfile: Dockerfile
     container_name: rce-workers
     environment:
